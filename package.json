@@ -1,0 +1,49 @@
+{
+	"name": "trivy-api",
+	"version": "0.1.0",
+	"description": "OX Security Test Assignment",
+	"license": "MIT",
+	"author": "vpashkov",
+	"type": "commonjs",
+	"main": "dist/main.js",
+	"scripts": {
+		"build": "tsc && tsc-alias",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check src/",
+		"lint:fix": "biome check --write src/",
+		"format": "biome format --write src/",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "tsx src/db/migrate.ts",
+		"db:studio": "drizzle-kit studio",
+		"dev:start": "docker compose -f docker-compose.dev.yml up -d --wait && TRIVY_CONTAINER=trivy-scanner tsx --env-file-if-exists=.env src/db/migrate.ts && TRIVY_CONTAINER=trivy-scanner tsx watch --env-file-if-exists=.env src/main.ts",
+		"dev:stop": "docker compose -f docker-compose.dev.yml down",
+		"dev:cleanup": "docker compose -f docker-compose.dev.yml down -v --rmi all --remove-orphans",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage"
+	},
+	"dependencies": {
+		"drizzle-orm": "^0.45.1",
+		"express": "^5.2.1",
+		"pg-boss": "^12.11.1",
+		"pino": "^10.3.1",
+		"postgres": "^3.4.8",
+		"stream-json": "^1.9.1",
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.14",
+		"@types/express": "^5.0.6",
+		"@types/node": "^25.2.3",
+		"@types/stream-json": "^1.7.8",
+		"@types/supertest": "^6.0.3",
+		"@vitest/coverage-v8": "^4.0.18",
+		"drizzle-kit": "^0.31.9",
+		"supertest": "^7.2.2",
+		"tsc-alias": "^1.8.16",
+		"tsx": "^4.21.0",
+		"typescript": "^5.9.3",
+		"vitest": "^4.0.18",
+		"vitest-mock-extended": "^3.1.0"
+	}
+}

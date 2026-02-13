@@ -1,0 +1,28 @@
+services:
+  trivy:
+    container_name: trivy-scanner
+    image: aquasec/trivy:latest
+    entrypoint: ["tail", "-f", "/dev/null"]
+    volumes:
+      - trivy_cache:/root/.cache/trivy
+      - /tmp/trivy:/tmp/trivy
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=trivy_scanner
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  postgres_dev_data:
+  trivy_cache:
